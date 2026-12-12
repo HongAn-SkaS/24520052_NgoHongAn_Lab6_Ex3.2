@@ -9,3 +9,30 @@ Basic CRUD boilerplate, untyped JavaScript endpoints, simple CSS clones and plai
 **The verification gap.** In the Stack Overflow 2025 survey, 66% of developers named "almost right, but not quite" AI solutions as a top frustration. In the 2026 survey, 48.0% said they trust AI output when they can easily verify it. The value therefore shifts from producing code to proving that code is correct.
 
 *Limits of this evidence:* both sources are surveys or observational studies; they show association, not causation.
+
+## 2. Six differentiators mapped to my own work
+
+| # | Differentiator | Why it matters | Proof in my repositories | Status |
+|---|----------------|----------------|--------------------------|--------|
+| 1 | Strict typing and runtime schemas | AI code compiles but fails at runtime boundaries | Group A: `tsconfig` strict mode and `src/schemas/*.ts` (Zod for credentials, posts, uploads). Group B: Zod validation in `src/config/env.ts`, `src/routes/sign.ts`, `src/routes/posts.ts` | Strong |
+| 2 | Modern component architecture | Effects, keys and cleanup are where generated React code breaks | Group A: `useAuth` with a single `onAuthStateChanged` subscription, `useSocialFeed` with dedupe and full Pusher cleanup, stable `key={post._id}` | Partial: no Next.js or server/client component boundaries yet |
+| 3 | Robust backend and security | Generated backends tend to ship insecure defaults | Group B: Firebase bearer-token middleware (`8c4fa22`), presigned upload with Content-Type bound to the signature (`9f18ce6`), magic-byte validation and Multer 2.5.0 (`4b135ef`), ownership check on `mediaUrl` (`fd3b92d`) | Strong for API security; gaps: PostgreSQL, OAuth 2.1, CSRF/XSS review |
+| 4 | CI/CD and observability | Automated gates are the antidote to unverified AI changes | Group B: 39 Vitest tests across auth, signing, avatar and posts. Group C: CI gates (pending Group C) | Partial: no Playwright E2E or Sentry yet |
+| 5 | AI verification discipline | The core skill the market now rewards | Group A and B `AI_AUDIT.md`: for example, a failing test proved that the reference presign code did not sign Content-Type (`expected 'host' to contain 'content-type'`), then the fix turned it green | Strong |
+| 6 | MCP tooling and accessibility | Custom agents and WCAG compliance are scarce skills | Group A: native `<dialog>`, `useId` labels, `aria-invalid` and `role="alert"` on form errors. Group C: custom MCP server (pending Group C) | Partial: no automated WCAG audit yet |
+
+## 3. Gap analysis and 30-day plan
+
+Gaps taken from the Status column above:
+
+1. **Relational database skills.** My projects use MongoDB; the market data in the course slides emphasizes PostgreSQL.
+2. **End-to-end testing and observability.** Unit and integration tests exist, but no Playwright flows or error tracing.
+3. **Framework architecture.** No Next.js project with explicit server/client component boundaries.
+4. **Automated accessibility auditing.** Manual a11y practices are in place; no axe or Lighthouse gate.
+
+| Week | Goal | Deliverable I can show |
+|------|------|------------------------|
+| 1 | PostgreSQL basics | Re-implement the posts model with a migration and a typed query layer |
+| 2 | Playwright E2E | One test for sign-in → upload → post, running in CI |
+| 3 | Observability + a11y gate | Sentry or OpenTelemetry on the API; axe or Lighthouse check in CI |
+| 4 | Next.js boundaries | Small app separating server and client components, with Zod at the boundary |
