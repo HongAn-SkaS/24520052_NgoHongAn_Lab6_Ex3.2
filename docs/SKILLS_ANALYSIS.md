@@ -36,3 +36,21 @@ Gaps taken from the Status column above:
 | 2 | Playwright E2E | One test for sign-in → upload → post, running in CI |
 | 3 | Observability + a11y gate | Sentry or OpenTelemetry on the API; axe or Lighthouse check in CI |
 | 4 | Next.js boundaries | Small app separating server and client components, with Zod at the boundary |
+
+## 4. Interview defense cheat-sheet (60-second lines)
+
+1. **Typing and schemas:** "Types disappear at runtime, so I parse every boundary with Zod; for example `signRequestSchema` rejects a 5MB+1 file before any URL is signed."
+2. **Components:** "My auth hook subscribes once with an empty dependency array and returns the unsubscribe function, so typing never re-subscribes."
+3. **Security:** "The upload key comes from the verified uid, the URL expires in 120 seconds, and Content-Type is part of the signature."
+4. **Verification:** "39 tests, including malformed tokens, disguised executables and path-traversal URLs, run before anything is merged."
+5. **AI discipline:** "I wrote a test first, watched it fail on the reference code, then fixed it, and logged that in AI_AUDIT.md."
+6. **Accessibility:** "Dialogs use the native element, inputs have programmatic labels, and errors are announced with `role="alert"`."
+
+## 5. Sources and fact-check of the course slide
+
+| Slide claim | What I found | Source |
+|-------------|--------------|--------|
+| 69.3% encounter plausible but incorrect AI code (Stack Overflow 2026) | Not confirmed as stated. The 2026 data table lists 69.3% for "generating code in a familiar area", which reads as usage. The related "almost right" frustration was 66% in the 2025 survey. | https://survey.stackoverflow.co/2026/ai/data ; https://the-decoder.com/developers-rely-on-ai-tools-more-than-ever-but-trust-is-slipping/ |
+| −19% entry-level hiring, Stanford, August 2026 | The paper is from August 2025. Reported figures: 13% relative employment decline (ages 22–25, most AI-exposed jobs) and about 20% for young software developers since late 2022. It measures employment, not hiring. | https://www.cbsnews.com/news/ai-artificial-intelligence-jobs-workers ; https://www.fortune.com/2025/08/26/stanford-ai-entry-level-jobs-gen-z-erik-brynjolfsson |
+| 48% of tech leads trust AI PRs only with automated tests | The 2026 survey reports 48.0% who "trust it when I can easily verify the output", across respondents in general, not tech leads or PRs. | https://survey.stackoverflow.co/2026/ai/data |
+| Zod 78%, Vite 92% satisfaction, PostgreSQL 57.9%, TypeScript #1 on Octoverse, DORA "Instability Tax" | Not independently verified; cited per Lab 6 slide. | Lab 6 slide 16 |
